@@ -1,0 +1,19 @@
+[target.xtensa-esp32s3-none-elf]
+runner = "espflash flash -c esp32s3 -s 16mb -m dio -f 80mhz --no-skip --monitor"
+#runner = "probe-rs run --chip=esp32s3 --always-print-stacktrace --no-location --catch-hardfault"
+#runner = "probe-rs run --chip=esp32s3 --always-print-stacktrace --no-location --catch-hardfault"
+[env]  
+#ESP_HAL_PLACE_SPI_DRIVER_IN_RAM = "true"
+#ESP_HAL_CONFIG_FLIP_LINK="true"
+#ESP_HAL_CONFIG_PSRAM_MODE = "octal"
+
+[build]
+target = "xtensa-esp32s3-none-elf"
+rustflags = [ 
+  "-C", "link-arg=-Tlinkall.x",
+ # "-C", "link-arg=-Tdefmt.x",
+  "-C", "force-frame-pointers",
+]
+
+[unstable]
+build-std = ["alloc", "core"]

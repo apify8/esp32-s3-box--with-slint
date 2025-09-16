@@ -1,0 +1,73 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "launch",
+            "type": "probe-rs-debug",
+            "request": "launch",    
+            "cwd": "${workspaceFolder}",
+            "chip": "esp32s3",   
+            "runtimeExecutable": "probe-rs",  
+            "runtimeArgs": [
+                "dap-server"
+            ],  
+            "flashingConfig": {
+                "flashingEnabled": true,
+                "haltAfterReset": false,
+                "formatOptions": {
+                    "binaryFormat": "idf"
+                }
+            },
+            "coreConfigs": [
+                {
+                    "coreIndex": 0,                                         
+                    "svdFile": "${workspaceFolder}/esp32s3.svd",
+                    "programBinary": "target/xtensa-esp32s3-none-elf/debug/app",
+                    "rttEnabled": true,
+                    "rttChannelFormats": [
+                        {
+                        "channelNumber": 0, 
+                        "dataFormat": "String", 
+                        "showTimestamps": true
+                        },
+                        {
+                        "channelNumber": 1, 
+                        "dataFormat": "BinaryLE"
+                        }
+                  ]                 
+                }
+            ],
+            "env": {
+                "DEFMT_LOG": "debug"
+            },
+            "consoleLogLevel": "Info"  
+        },
+        {
+            "name": "attach",
+            "type": "probe-rs-debug",
+            "request": "attach",       
+            "cwd": "${workspaceFolder}",
+            "chip": "esp32s3",     
+            "coreConfigs": [
+                {
+                    "coreIndex": 0,
+                    "rttEnabled": true,
+                    "rttChannelFormats": [
+                        {
+                        "channelNumber": 0, 
+                        "dataFormat": "String", 
+                        "showTimestamps": true
+                        },
+                        {
+                        "channelNumber": 1, 
+                        "dataFormat": "BinaryLE"
+                        }
+                    ],
+                    "svdFile": "${workspaceFolder}/esp32s3.svd",
+                    "programBinary": "target/xtensa-esp32s3-none-elf/debug/app"            
+                }
+            ],
+           "consoleLogLevel": "Console"
+        }
+    ]
+}

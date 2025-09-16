@@ -1,0 +1,22 @@
+[workspace]
+members = ["app", "gui", "drivers"]
+# members = ["app", "drivers", "gui","espbox"]
+resolver = "2" 
+
+[profile.dev]
+# debug = true 
+# opt-level = 0
+opt-level = "s"
+
+[profile.release]
+codegen-units = 1
+debug = false            
+debug-assertions = false
+#debug = 1 
+incremental = false
+lto = true 
+panic = 'abort'
+overflow-checks = false
+opt-level = 'z'
+strip = true      # 移除调试信息
+rpath = true

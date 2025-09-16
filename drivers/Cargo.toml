@@ -1,0 +1,13 @@
+[package]
+name = "drivers"
+version = "0.1.0"
+edition = "2021"
+
+[features]
+default = []
+ 
+[dependencies]
+embedded-hal = { version = "1.0.0" }
+embedded-hal-async = { version = "1.0.0" }
+heapless = { version = "0.8", default-features = false }
+defmt = { version = "1.0.1", optional = true }
